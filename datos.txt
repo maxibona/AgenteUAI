@@ -1,0 +1,93 @@
+ntorno Virtual Activado
+Estado: Tu entorno virtual está completamente configurado y activo.
+
+Lo que se realizó:
+Entorno Virtual Creado - Se creó un venv en venv
+
+PowerShell Configurado - Se ajustó la política de ejecución para permitir scripts
+
+Entorno Activado - El prompt muestra (venv) indicando que está activo
+
+Python 3.9.13 - Versión de Python disponible
+
+Dependencias Instaladas - Se instalaron todos los paquetes requeridos:
+
+strands-agents
+strands-agents-tools
+boto3, botocore, awscli
+opensearch-py
+pyyaml, pandas, y otros
+bedrock-agentcore-starter-toolkit - Se clonó el repositorio en bedrock-toolkit
+
+Para futuras sesiones, solo necesitas ejecutar:
+
+c:\Maxi\Python\AgenteUAI\proyecto\venv\Scripts\Activate.ps1
+
+el script de instalacion es prepare_agent.py
+
+arq de la solucion debe ser:
+
+
+proyecto/
+├── README.md                    # This documentation
+├── prepare_agent.py             # Agent preparation tool
+└── deployment/                  # Generated deployment directory
+   ├── invoke.py                 # Runtime entrypoint
+   ├── requirements.txt          # Dependencies
+   └── cost_estimator_agent/     # Copied source files
+```
+
+### Step 1: Prepare Your Agent
+
+```bash
+cd PROYECTO
+uv run prepare_agent.py --source-dir ../Bedel_agent
+```
+
+This will create deployment directory and IAM role with all necessary AgentCore permissions.
+
+### Step 2: Use Generated Commands
+
+The tool provides ready-to-use `agentcore` commands:
+
+```bash
+# Configure the agent runtime (account id depends on your environment, please confirm outputs of prepare_agent.py)
+uv run agentcore configure --entrypoint ./deployment/invoke.py --name bedel_agent --execution-role arn:aws:iam::123456789012:role/AgentCoreRole-bedel_agent --requirements-file ./deployment/requirements.txt --disable-otel --region us-east-1
+
+# Launch the agent
+uv run agentcore launch
+
+# Test your agent
+uv run agentcore invoke '{"prompt": "contame sobre ingenieria en sistemas"}'
+```
+
+
+## Usage Example
+
+```python
+# Prepare agent for deployment
+preparer = AgentPreparer("../PROYECTO/Bedel_agent")
+configure_command = preparer.prepare()
+
+# Use generated command to deploy
+# agentcore configure --entrypoint ./deployment/invoke.py ...
+# agentcore launch
+# agentcore invoke '{"prompt": "Cost for t3.micro EC2?"}'
+```
+
+## Integration Benefits
+
+- **Automated setup** - Handles deployment directory and IAM role creation
+- **Permission compliance** - Follows official AgentCore runtime permissions
+- **CLI integration** - Seamless workflow with agentcore toolkit
+- **Error handling** - Comprehensive logging and error management
+
+## References
+
+- [AgentCore Runtime Developer Guide](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime.html)
+- [Runtime Permissions Documentation](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-permissions.html)
+- [Bedrock AgentCore Starter Toolkit](https://github.com/aws/bedrock-agentcore-starter-toolkit)
+- [AgentCore CLI Documentation](https://github.com/aws/bedrock-agentcore-starter-toolkit)
+
+---
+
